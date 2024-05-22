@@ -13,8 +13,12 @@ async function grantFeegrant(req: NextApiRequest, res: NextApiResponse<any>) {
   try {
     const { address, chainNetwork } = req.body;
 
-    if (!address?.length) throw new Error('No address provided to grant feegrant.');
-    if (!chainNetwork?.length) throw new Error('No chainNetwork provided to grant feegrant.');
+    if (!address?.length) {
+      return res.status(400).json({ error: 'No address provided to grant feegrant.' });
+    }
+    if (!chainNetwork?.length) {
+      return res.status(400).json({ error: 'No chainNetwork provided to grant feegrant.' });
+    }
 
     const feegrantAPI = axios.create({
       baseURL: FEEGRANT_URLS[chainNetwork],
@@ -23,7 +27,9 @@ async function grantFeegrant(req: NextApiRequest, res: NextApiResponse<any>) {
 
     const resp = await feegrantAPI.post(`/feegrant/${address}`, {});
 
-    if ((resp.data as any).code !== 0) throw new Error('Feegrant message unsuccessful');
+    if ((resp.data as any).code !== 0) {
+      throw new Error('Feegrant message unsuccessful');
+    }
 
     res.status(200).json(resp.data);
   } catch (error) {

@@ -30,7 +30,7 @@ export const DefaultChainNetwork =
     : 'mainnet';
 
 export const LocalChainMode = Number(process.env.NEXT_PUBLIC_USE_LOCAL_BLOCKCHAIN_PORT || 0);
-export const EnableLocalChainMode = !!LocalChainMode;
+export const EnableLocalChainMode = false;
 
 // helper to get chain info constant for when trying to test a local blockchain node
 // replaces all 3 envirnoments with the local node so dont have to struggle with other env variables
